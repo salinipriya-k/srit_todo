@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>My tasks</title>
+  <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="{% url 'task_list' %}" aria-label="Taskflow home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>taskflow</span>
+      </a>
+      <span class="today-label">A little progress adds up.</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR SPACE, YOUR PACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="intro-copy">Capture a thought, make a plan, and enjoy that satisfying feeling of getting it done.</p>
+    </section>
+
+    <section class="task-panel" aria-label="Task manager">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">THE LIST</p>
+          <h2>Today’s tasks</h2>
+        </div>
+        <div class="task-count" aria-label="{{ completed_count }} completed out of {{ total_count }} tasks">
+          <strong>{{ completed_count }}</strong><span> / {{ total_count }} done</span>
+        </div>
+      </div>
+
+      <form class="new-task-form" action="{% url 'create_task' %}" method="post">
+        {% csrf_token %}
+        <div class="field-wrap">
+          <label class="sr-only" for="{{ form.title.id_for_label }}">Task title</label>
+          {{ form.title }}
+          {% if form.title.errors %}<div class="field-error">{{ form.title.errors|join:", " }}</div>{% endif %}
+          <label class="sr-only" for="{{ form.description.id_for_label }}">Task details</label>
+          {{ form.description }}
+          {% if form.description.errors %}<div class="field-error">{{ form.description.errors|join:", " }}</div>{% endif %}
+        </div>
+        <button class="button button-primary add-button" type="submit">
+          <span class="button-icon" aria-hidden="true">+</span>
+          <span>Add task</span>
+        </button>
+      </form>
+
+      {% if tasks %}
+        <ul class="task-list">
+          {% for task in tasks %}
+            <li class="task-card{% if task.completed %} is-complete{% endif %}" style="--item-index: {{ forloop.counter0 }}">
+              {% if edit_task and edit_task.0.pk == task.pk %}
+                <form class="edit-form" action="{% url 'update_task' task.pk %}" method="post">
+                  {% csrf_token %}
+                  <div class="field-wrap">
+                    <label class="sr-only" for="{{ edit_task.1.title.id_for_label }}">Edit task title</label>
+                    {{ edit_task.1.title }}
+                    {% if edit_task.1.title.errors %}<div class="field-error">{{ edit_task.1.title.errors|join:", " }}</div>{% endif %}
+                    <label class="sr-only" for="{{ edit_task.1.description.id_for_label }}">Edit task details</label>
+                    {{ edit_task.1.description }}
+                  </div>
+                  <div class="card-actions">
+                    <button class="button button-primary" type="submit">Save changes</button>
+                    <a class="button button-quiet" href="{% url 'task_list' %}">Cancel</a>
+                  </div>
+                </form>
+              {% else %}
+                <form class="complete-form" action="{% url 'toggle_task' task.pk %}" method="post">
+                  {% csrf_token %}
+                  <button class="check-button" type="submit" aria-label="{% if task.completed %}Mark {{ task.title }} as not complete{% else %}Mark {{ task.title }} as complete{% endif %}">
+                    {% if task.completed %}<span aria-hidden="true">✓</span>{% endif %}
+                  </button>
+                </form>
+                <div class="task-content">
+                  <h3>{{ task.title }}</h3>
+                  {% if task.description %}<p>{{ task.description|linebreaksbr }}</p>{% endif %}
+                </div>
+                <div class="card-actions">
+                  <a class="icon-button edit-action" href="{% url 'update_task' task.pk %}" aria-label="Edit {{ task.title }}" title="Edit task">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                  </a>
+                  <form action="{% url 'delete_task' task.pk %}" method="post" onsubmit="return confirm('Delete this task? This cannot be undone.');">
+                    {% csrf_token %}
+                    <button class="icon-button delete-action" type="submit" aria-label="Delete {{ task.title }}" title="Delete task">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>
+                    </button>
+                  </form>
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-art" aria-hidden="true"><span>✦</span></div>
+          <h3>Your list is a blank canvas.</h3>
+          <p>Add your first task above and turn a good intention into a little win.</p>
+        </div>
+      {% endif %}
+      <footer class="panel-footer">
+        <span><span class="footer-dot"></span> Saved to your task list</span>
+        <span>One thing at a time.</span>
+      </footer>
+    </section>
+    <p class="page-footer">Made for focused days <span aria-hidden="true">✳</span></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,431 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ELORA | Luxury Collection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fff;
+            color: #292521;
+        }
+
+        /* Announcement bar */
+        .announcement {
+            background-color: #292521;
+            color: white;
+            text-align: center;
+            padding: 11px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 7%;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 30px;
+            letter-spacing: 6px;
+            font-weight: bold;
+            color: #292521;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #292521;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #a77b55;
+        }
+
+        /* Hero section */
+        .hero {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.55),
+                    rgba(0,0,0,0.05)
+                ),
+                url("{% static 'store/images/banner.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            min-height: 450px;
+            padding: 100px 8%;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero a {
+            display: inline-block;
+            width: fit-content;
+            background: white;
+            color: #292521;
+            padding: 14px 30px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .hero a:hover {
+            background: #292521;
+            color: white;
+        }
+
+        /* Collection heading */
+        .collection {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .collection h2 {
+            font-size: 34px;
+            font-weight: normal;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .collection-subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 45px;
+        }
+
+        /* Product grid */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 25px;
+            text-align: left;
+        }
+
+        .product-card {
+            background: white;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Product image */
+        .product-image {
+            width: 100%;
+            height: 340px;
+            overflow: hidden;
+            background: #f5f2ed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .no-image {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Product details */
+        .product-details {
+            padding: 18px 5px;
+        }
+
+        .product-details h3 {
+            font-size: 18px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #777;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .cart-button {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #292521;
+            background: #292521;
+            color: white;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-size: 11px;
+            transition: 0.3s;
+        }
+
+        .cart-button:hover {
+            background: white;
+            color: #292521;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #888;
+            padding: 40px;
+        }
+
+        /* About section */
+        .about {
+            background: #f7f4ef;
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 30px;
+            font-weight: normal;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: #777;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #292521;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            font-size: 28px;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 12px;
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 900px) {
+            .products-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 350px;
+                padding: 60px 7%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .collection {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        WELCOME TO ELORA — DISCOVER YOUR STYLE
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ELORA</div>
+
+        <div class="nav-links">
+            <a href="#">HOME</a>
+            <a href="#collection">COLLECTION</a>
+            <a href="#about">ABOUT</a>
+        </div>
+    </nav>
+
+    <!-- Hero banner -->
+    <section class="hero">
+        <h1>Elegance in<br>Every Detail.</h1>
+
+        <p>Discover timeless fashion and everyday luxury.</p>
+
+        <a href="#collection">EXPLORE COLLECTION</a>
+    </section>
+
+    <!-- Products -->
+    <section class="collection" id="collection">
+
+        <h2>OUR COLLECTION</h2>
+
+        <p class="collection-subtitle">
+            Carefully selected pieces, made to complement your style.
+        </p>
+
+        <div class="products-container">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% else %}
+                        <p class="no-image">No image available</p>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-details">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p class="description">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <button class="cart-button" type="button">
+                        ADD TO BAG
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="empty-message">
+                No products available right now.
+                Please visit us again soon!
+            </p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2>THE ELORA EXPERIENCE</h2>
+
+        <p>
+            At ELORA, we believe that style is a reflection of individuality.
+            Explore our thoughtfully selected collection of bags and
+            accessories, where timeless elegance meets modern design.
+            Find pieces that make every moment special.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>ELORA</h2>
+
+        <p>Elegance in Every Detail.</p>
+
+        <p>Discover Your Style. Define Your Story.</p>
+
+        <p>© 2026 ELORA. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
